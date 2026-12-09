@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hirelytics
 
-## Getting Started
+Hirelytics is a candidate assessment and hiring-analytics interface. It guides candidates from resume upload through coding, behavioral, and rapid-fire assessments, while providing HR dashboards for reviewing results.
 
-First, run the development server:
+## Architecture
+
+The project is a **Next.js 16** application using the App Router, React, TypeScript, and Tailwind CSS.
+
+- `app/` contains route-level screens and flows: login, resume upload/review, assessment onboarding, coding and behavioral assessments, outcomes, and candidate/HR dashboards.
+- `components/` contains reusable UI and experience primitives, including cards, buttons, loaders, toast notifications, timer display, and the Monaco editor wrapper.
+- `lib/` holds shared application logic: assessment question/problem data, scenario generators, Zustand client state, animation definitions, API helpers, and the Supabase client.
+- `app/candidate-dashboard/[id]` and `app/hr-dashboard/[id]` support detail views keyed by candidate ID.
+
+## Key integrations
+
+- **Zustand** manages client-side assessment state.
+- **Supabase** is configured as the backend client.
+- **Monaco Editor** powers code-entry experiences.
+- **Recharts** supports dashboard visualizations.
+- **Framer Motion** provides UI transitions and animation.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Useful commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+npm start
+```
